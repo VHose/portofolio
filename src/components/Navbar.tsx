@@ -84,40 +84,8 @@ export default function Navbar() {
             VALENTINO HOSE
           </a>
 
-          {/* Desktop Action Cluster: Bilingual EN|ID Switcher + CTA + Menu */}
+          {/* Desktop Action Cluster: CTA + Menu (Language Switcher inside Menu) */}
           <div className="hidden lg:flex items-center gap-2.5" ref={dropdownRef}>
-            {/* Language Switcher: EN (default) | ID */}
-            <div
-              role="group"
-              aria-label={t.nav.langLabel}
-              className="h-[2.55rem] rounded-full p-1 flex items-center gap-0.5 border border-theme-border-strong/60"
-              style={{ backgroundColor: "var(--color-btn-light-bg)" }}
-            >
-              {(["en", "id"] as const).map((lang) => {
-                const active = locale === lang;
-                return (
-                  <button
-                    key={lang}
-                    type="button"
-                    onClick={() => setLocale(lang)}
-                    aria-pressed={active}
-                    className={`relative px-3.5 h-full rounded-full text-xs font-bold tracking-wider uppercase transition-colors duration-200 cursor-pointer ${
-                      active ? "text-white" : "text-fg-muted hover:text-fg"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="lang-active-pill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-accent"
-                      />
-                    )}
-                    <span className="relative z-10">{lang.toUpperCase()}</span>
-                  </button>
-                );
-              })}
-            </div>
-
             {/* Let's Talk CTA */}
             <a
               href="#contact-section"
@@ -153,6 +121,42 @@ export default function Navbar() {
                       transition={{ type: "spring", stiffness: 340, damping: 28 }}
                       className="rounded-2xl bg-bg-alt border border-theme-border p-6 shadow-2xl flex flex-col"
                     >
+                      <div className="flex items-center justify-between gap-3 pb-3.5 mb-2 border-b border-theme-border">
+                        <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-fg-muted">
+                          {t.nav.langLabel}
+                        </span>
+                        <div
+                          role="group"
+                          aria-label={t.nav.langLabel}
+                          className="h-8 rounded-full p-0.5 flex items-center gap-0.5 border border-theme-border-strong/70"
+                          style={{ backgroundColor: "var(--color-btn-light-bg)" }}
+                        >
+                          {(["en", "id"] as const).map((lang) => {
+                            const active = locale === lang;
+                            return (
+                              <button
+                                key={lang}
+                                type="button"
+                                onClick={() => setLocale(lang)}
+                                aria-pressed={active}
+                                className={`relative px-3 h-full rounded-full text-[0.7rem] font-bold tracking-wider uppercase transition-colors duration-200 cursor-pointer ${
+                                  active ? "text-white" : "text-fg-muted hover:text-fg"
+                                }`}
+                              >
+                                {active && (
+                                  <motion.span
+                                    layoutId="desktop-lang-pill"
+                                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                                    className="absolute inset-0 rounded-full bg-accent"
+                                  />
+                                )}
+                                <span className="relative z-10">{lang.toUpperCase()}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
                       {navItems.map((item, idx) => (
                         <a
                           key={item.target}
@@ -162,7 +166,7 @@ export default function Navbar() {
                           style={{ letterSpacing: "-0.03em" }}
                         >
                           <span>{item.label}</span>
-                          <span className="font-mono text-xs text-fg-subtle group-hover:text-accent transition-colors">
+                          <span className="font-mono text-xs text-fg-subtle group-hover:text-warm transition-colors">
                             0{idx + 1}
                           </span>
                         </a>
@@ -209,19 +213,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Compact Controls: Quick EN|ID + Clean Menu */}
+          {/* Mobile Compact Menu Trigger */}
           <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLocale(locale === "en" ? "id" : "en")}
-              aria-label={t.nav.langLabel}
-              className="h-9 px-3.5 rounded-full text-xs font-bold tracking-wider border border-theme-border-strong/70 bg-bg-alt text-fg cursor-pointer"
-            >
-              <span className={locale === "en" ? "text-accent" : "text-fg-subtle"}>EN</span>
-              <span className="mx-1 text-fg-subtle">/</span>
-              <span className={locale === "id" ? "text-accent" : "text-fg-subtle"}>ID</span>
-            </button>
-
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -245,6 +238,40 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[999] bg-bg lg:hidden flex flex-col pt-24 pb-8 px-6 overflow-y-auto"
           >
+            <div className="flex items-center justify-between gap-3 pb-4 mb-2 border-b border-theme-border">
+              <span className="editorial-eyebrow text-fg-muted">{t.nav.langLabel}</span>
+              <div
+                role="group"
+                aria-label={t.nav.langLabel}
+                className="h-9 rounded-full p-1 flex items-center gap-0.5 border border-theme-border-strong/70"
+                style={{ backgroundColor: "var(--color-btn-light-bg)" }}
+              >
+                {(["en", "id"] as const).map((lang) => {
+                  const active = locale === lang;
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => setLocale(lang)}
+                      aria-pressed={active}
+                      className={`relative px-3.5 h-full rounded-full text-xs font-bold tracking-wider uppercase transition-colors duration-200 cursor-pointer ${
+                        active ? "text-white" : "text-fg-muted hover:text-fg"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="mobile-lang-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-accent"
+                        />
+                      )}
+                      <span className="relative z-10">{lang.toUpperCase()}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <nav className="flex flex-col">
               {navItems.map((item, i) => (
                 <motion.a
@@ -258,7 +285,7 @@ export default function Navbar() {
                   style={{ letterSpacing: "-0.04em" }}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-sm text-fg-subtle">0{i + 1}</span>
+                  <span className="font-mono text-sm text-warm">0{i + 1}</span>
                 </motion.a>
               ))}
             </nav>

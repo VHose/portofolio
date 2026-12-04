@@ -23,24 +23,24 @@ const STICKY_CARD_ANNOTATIONS: Record<
   "hmif-president": {
     en: {
       title: [{ phrase: "President of HMIF", type: "underline", color: "#0016EC" }],
-      summary: [{ phrase: "six flagship", type: "highlight", color: "#FFF099" }],
+      summary: [{ phrase: "six flagship", type: "highlight", color: "#FFE2B5" }],
       bullets: [{ phrase: "100+ GDG Event sponsors", type: "box", color: "#0016EC" }],
     },
     id: {
       title: [{ phrase: "Ketua Himpunan", type: "underline", color: "#0016EC" }],
-      summary: [{ phrase: "enam program kerja unggulan", type: "highlight", color: "#FFF099" }],
+      summary: [{ phrase: "enam program kerja unggulan", type: "highlight", color: "#FFE2B5" }],
       bullets: [{ phrase: "100+ sponsor acara GDG", type: "box", color: "#0016EC" }],
     },
   },
   "assistant-lecturer": {
     en: {
-      title: [{ phrase: "5+ Courses", type: "circle", color: "#0016EC", padding: [2, 7, 2, 7] }],
+      title: [{ phrase: "5+ Courses", type: "circle", color: "#FF8F00", padding: [2, 7, 2, 7] }],
       summary: [{ phrase: "live code reviews", type: "highlight", color: "#DDE8FF" }],
       bullets: [{ phrase: "SMAK 2 Bandung", type: "underline", color: "#0016EC" }],
     },
     id: {
       title: [
-        { phrase: "5+ Mata Kuliah", type: "circle", color: "#0016EC", padding: [2, 7, 2, 7] },
+        { phrase: "5+ Mata Kuliah", type: "circle", color: "#FF8F00", padding: [2, 7, 2, 7] },
       ],
       summary: [{ phrase: "evaluasi kode langsung", type: "highlight", color: "#DDE8FF" }],
       bullets: [{ phrase: "SMAK 2 Bandung", type: "underline", color: "#0016EC" }],
@@ -48,42 +48,42 @@ const STICKY_CARD_ANNOTATIONS: Record<
   },
   "brics-award": {
     en: {
-      title: [{ phrase: "4.00 SGPA", type: "highlight", color: "#FFF099" }],
+      title: [{ phrase: "4.00 SGPA", type: "highlight", color: "#FFE2B5" }],
       summary: [{ phrase: "Project SkyLungs", type: "box", color: "#0016EC" }],
       bullets: [{ phrase: "Most Outstanding recognition", type: "underline", color: "#0016EC" }],
     },
     id: {
-      title: [{ phrase: "IPS 4.00", type: "highlight", color: "#FFF099" }],
+      title: [{ phrase: "IPS 4.00", type: "highlight", color: "#FFE2B5" }],
       summary: [{ phrase: "proyek SkyLungs", type: "box", color: "#0016EC" }],
       bullets: [{ phrase: "penghargaan inovasi", type: "underline", color: "#0016EC" }],
     },
   },
   "google-student-ambassador": {
     en: {
-      summary: [{ phrase: "12,000 students nationwide", type: "highlight", color: "#DDF5E6" }],
+      summary: [{ phrase: "12,000 students nationwide", type: "highlight", color: "#DDE8FF" }],
       bullets: [
         { phrase: "7-course Google Project Management", type: "underline", color: "#0016EC" },
-        { phrase: "60 hours", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
+        { phrase: "60 hours", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
       ],
     },
     id: {
-      summary: [{ phrase: "12.000 mahasiswa se-Indonesia", type: "highlight", color: "#DDF5E6" }],
+      summary: [{ phrase: "12.000 mahasiswa se-Indonesia", type: "highlight", color: "#DDE8FF" }],
       bullets: [
         { phrase: "7 kursus Google Project Management", type: "underline", color: "#0016EC" },
-        { phrase: "60 jam", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
+        { phrase: "60 jam", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
       ],
     },
   },
   "community-social-impact": {
     en: {
-      summary: [{ phrase: "local communities and children", type: "highlight", color: "#FFF099" }],
+      summary: [{ phrase: "local communities and children", type: "highlight", color: "#FFE2B5" }],
       bullets: [
         { phrase: "traditional Indonesian games", type: "box", color: "#0016EC" },
         { phrase: "LKSA Rumah Pengharapan Baru", type: "underline", color: "#0016EC" },
       ],
     },
     id: {
-      summary: [{ phrase: "masyarakat dan anak-anak", type: "highlight", color: "#FFF099" }],
+      summary: [{ phrase: "masyarakat dan anak-anak", type: "highlight", color: "#FFE2B5" }],
       bullets: [
         { phrase: "permainan tradisional Indonesia", type: "box", color: "#0016EC" },
         { phrase: "LKSA Rumah Pengharapan Baru", type: "underline", color: "#0016EC" },
@@ -109,61 +109,61 @@ const TIMELINE_ROLE_ANNOTATIONS: Record<string, Record<Locale, RoughPhraseSpec[]
   },
   "maranatha-academic:2": {
     en: [
-      { phrase: "perfect 4.00 SGPA", type: "highlight", color: "#FFF099" },
-      { phrase: "Project SkyLungs", type: "circle", color: "#0016EC", padding: [2, 6, 2, 6] },
+      { phrase: "perfect 4.00 SGPA", type: "highlight", color: "#FFE2B5" },
+      { phrase: "Project SkyLungs", type: "circle", color: "#FF8F00", padding: [2, 6, 2, 6] },
     ],
     id: [
-      { phrase: "IPS sempurna 4.00", type: "highlight", color: "#FFF099" },
-      { phrase: "proyek SkyLungs", type: "circle", color: "#0016EC", padding: [2, 6, 2, 6] },
+      { phrase: "IPS sempurna 4.00", type: "highlight", color: "#FFE2B5" },
+      { phrase: "proyek SkyLungs", type: "circle", color: "#FF8F00", padding: [2, 6, 2, 6] },
     ],
   },
   "hmif-maranatha:0": {
     en: [
       { phrase: "Overall Person in Charge (PIC)", type: "underline", color: "#0016EC" },
-      { phrase: "6 flagship initiatives", type: "highlight", color: "#FFF099" },
+      { phrase: "6 flagship initiatives", type: "highlight", color: "#FFE2B5" },
     ],
     id: [
       { phrase: "Penanggung jawab puncak (PIC)", type: "underline", color: "#0016EC" },
-      { phrase: "6 program kerja unggulan", type: "highlight", color: "#FFF099" },
+      { phrase: "6 program kerja unggulan", type: "highlight", color: "#FFE2B5" },
     ],
   },
   "hmif-maranatha:1": {
     en: [
-      { phrase: "Capacipi", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
-      { phrase: "100+ sponsors", type: "highlight", color: "#DDF5E6" },
+      { phrase: "Capacipi", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
+      { phrase: "100+ sponsors", type: "highlight", color: "#DDE8FF" },
     ],
     id: [
-      { phrase: "Capacipi", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
-      { phrase: "100+ calon sponsor", type: "highlight", color: "#DDF5E6" },
+      { phrase: "Capacipi", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
+      { phrase: "100+ calon sponsor", type: "highlight", color: "#DDE8FF" },
     ],
   },
   "community-outreach:0": {
     en: [
-      { phrase: "23 Paskal", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
-      { phrase: "traditional archipelago games", type: "highlight", color: "#FFF099" },
+      { phrase: "23 Paskal", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
+      { phrase: "traditional archipelago games", type: "highlight", color: "#FFE2B5" },
     ],
     id: [
-      { phrase: "23 Paskal Bandung", type: "circle", color: "#0016EC", padding: [1, 6, 1, 6] },
-      { phrase: "permainan tradisional Nusantara", type: "highlight", color: "#FFF099" },
+      { phrase: "23 Paskal Bandung", type: "circle", color: "#FF8F00", padding: [1, 6, 1, 6] },
+      { phrase: "permainan tradisional Nusantara", type: "highlight", color: "#FFE2B5" },
     ],
   },
   "community-outreach:1": {
     en: [
       { phrase: "LKSA Rumah Pengharapan Baru", type: "box", color: "#0016EC" },
-      { phrase: "inclusive group games", type: "highlight", color: "#DDF5E6" },
+      { phrase: "inclusive group games", type: "highlight", color: "#DDE8FF" },
     ],
     id: [
       { phrase: "LKSA Rumah Pengharapan Baru", type: "box", color: "#0016EC" },
-      { phrase: "bakti sosial", type: "highlight", color: "#DDF5E6" },
+      { phrase: "bakti sosial", type: "highlight", color: "#DDE8FF" },
     ],
   },
   "google-and-ukor:0": {
     en: [
-      { phrase: "12,000 university students nationwide", type: "highlight", color: "#FFF099" },
+      { phrase: "12,000 university students nationwide", type: "highlight", color: "#FFE2B5" },
       { phrase: "Google AI adoption", type: "underline", color: "#0016EC" },
     ],
     id: [
-      { phrase: "12.000 pendaftar mahasiswa", type: "highlight", color: "#FFF099" },
+      { phrase: "12.000 pendaftar mahasiswa", type: "highlight", color: "#FFE2B5" },
       { phrase: "adopsi teknologi Google AI", type: "underline", color: "#0016EC" },
     ],
   },
@@ -335,7 +335,7 @@ export default function ExperienceStickySection() {
             <h2 className="editorial-display text-fg text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.16]">
               <RoughAnnotate
                 type="highlight"
-                color="#FFF099"
+                color="#FFE2B5"
                 padding={[1, 5, 1, 5]}
                 delayMs={120}
                 watchKey={locale}
@@ -345,7 +345,7 @@ export default function ExperienceStickySection() {
               <span>{t.experience.stickyMiddleConnector}</span>
               <RoughAnnotate
                 type="circle"
-                color="#0016EC"
+                color="#FF8F00"
                 strokeWidth={2}
                 padding={[1, 8, 1, 8]}
                 delayMs={420}

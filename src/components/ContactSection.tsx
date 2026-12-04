@@ -52,7 +52,10 @@ export default function ContactSection() {
         className="editorial-display lowercase text-fg text-[clamp(3.4rem,16vw,14rem)] leading-[0.9] select-none"
       >
         {t.contact.headline.split("").map((ch, idx) => (
-          <span key={`${locale}-${idx}`} className="ct-char inline-block will-change-transform">
+          <span
+            key={`${locale}-${idx}`}
+            className={`ct-char inline-block will-change-transform ${ch === "." ? "text-warm" : ""}`}
+          >
             {ch === " " ? "\u00A0" : ch}
           </span>
         ))}
@@ -64,7 +67,7 @@ export default function ContactSection() {
 
       <a
         href={`mailto:${PROFILE.contact.email}`}
-        className="mt-6 text-lg sm:text-2xl font-semibold text-fg hover:text-accent border-b-2 border-current pb-1 transition-colors break-all"
+        className="mt-6 text-lg sm:text-2xl font-semibold text-fg hover:text-accent border-b-2 border-warm hover:border-accent pb-1 transition-colors break-all"
       >
         {PROFILE.contact.email}
       </a>

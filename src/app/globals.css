@@ -10,6 +10,9 @@
   --color-accent: #0016EC;
   --color-accent-hover: #0012C2;
   --color-accent-soft: #E8EEFF;
+  --color-warm: #FF8F00;
+  --color-warm-hover: #E07C00;
+  --color-warm-soft: #FFF3E0;
   --color-border: #DDE5F7;
   --color-border-strong: #C2D0F0;
   --color-btn-dark-bg: #11131A;
@@ -29,6 +32,9 @@
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
   --color-accent-soft: var(--color-accent-soft);
+  --color-warm: var(--color-warm);
+  --color-warm-hover: var(--color-warm-hover);
+  --color-warm-soft: var(--color-warm-soft);
   --color-theme-border: var(--color-border);
   --color-theme-border-strong: var(--color-border-strong);
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
@@ -161,4 +167,8 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-border-strong);
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm);
 }

@@ -69,7 +69,8 @@ export default function AboutSection() {
                 onClick={() => setUseAltPhoto((prev) => !prev)}
                 className="absolute bottom-4 right-4 z-20 rounded-full bg-black/75 hover:bg-accent backdrop-blur-md text-white px-4 py-2 text-xs font-mono tracking-wider transition-colors cursor-pointer"
               >
-                {t.about.photoToggleLabel} · {useAltPhoto ? "02 / 02" : "01 / 02"}
+                {t.about.photoToggleLabel} ·{" "}
+                <span className="text-warm font-bold">{useAltPhoto ? "02 / 02" : "01 / 02"}</span>
               </button>
             </div>
 
@@ -99,7 +100,7 @@ export default function AboutSection() {
                 {PROFILE.bioSecondaryBeforeHighlight[locale]}
                 <RoughAnnotate
                   type="highlight"
-                  color="#FFF1A8"
+                  color="#FFE0B2"
                   multiline
                   padding={[2, 4, 2, 4]}
                   watchKey={locale}
@@ -137,7 +138,7 @@ export default function AboutSection() {
                       }`}
                     >
                       <div>
-                        <span className="font-mono text-xs text-accent">0{idx + 1}</span>
+                        <span className="font-mono text-xs font-semibold text-warm">0{idx + 1}</span>
                         <h3
                           className="text-xl font-semibold text-fg mt-1.5"
                           style={{ letterSpacing: "-0.03em" }}

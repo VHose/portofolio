@@ -45,7 +45,7 @@ export default function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-fg hover:text-accent transition-colors font-semibold"
               >
-                LinkedIn ↗
+                LinkedIn <span className="text-warm">↗</span>
               </a>
               <a
                 href={PROFILE.contact.githubUrl}
@@ -53,13 +53,13 @@ export default function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-fg hover:text-accent transition-colors font-semibold"
               >
-                GitHub ↗
+                GitHub <span className="text-warm">↗</span>
               </a>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
                 className="text-fg hover:text-accent transition-colors font-semibold"
               >
-                Email ↗
+                Email <span className="text-warm">↗</span>
               </a>
               <a
                 href={PROFILE.contact.whatsappUrl}
@@ -67,7 +67,7 @@ export default function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-fg hover:text-accent transition-colors font-semibold"
               >
-                WhatsApp ↗
+                WhatsApp <span className="text-warm">↗</span>
               </a>
             </div>
           </div>

@@ -207,7 +207,7 @@ export function AnnotatedText({
           <RoughAnnotate
             key={`${watchKey || "lang"}-${i}-${seg.value}`}
             type={s.type}
-            color={s.color || (isHighlight ? "#FFF099" : "#0016EC")}
+            color={s.color || (isHighlight ? "#FFE2B5" : "#0016EC")}
             strokeWidth={s.strokeWidth ?? (s.type === "underline" ? 1.9 : 1.65)}
             padding={s.padding}
             brackets={s.brackets}

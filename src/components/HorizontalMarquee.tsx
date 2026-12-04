@@ -81,9 +81,17 @@ export default function HorizontalMarquee() {
           className="editorial-display lowercase text-fg whitespace-nowrap flex pl-[100vw] text-[clamp(2.5rem,12vw,10.5rem)] pointer-events-none"
         >
           {words.map((word, wIdx) => (
-            <span key={`${locale}-${wIdx}`} className="inline-block whitespace-nowrap">
+            <span
+              key={`${locale}-${wIdx}`}
+              className={`inline-block whitespace-nowrap ${word === "Web" ? "text-accent" : ""}`}
+            >
               {word.split("").map((ch, cIdx) => (
-                <span key={cIdx} className="hs-char inline-block will-change-transform">
+                <span
+                  key={cIdx}
+                  className={`hs-char inline-block will-change-transform ${
+                    ch === "&" || ch === "." ? "text-warm" : ""
+                  }`}
+                >
                   {ch}
                 </span>
               ))}

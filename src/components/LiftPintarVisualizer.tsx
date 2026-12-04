@@ -87,7 +87,7 @@ export default function LiftPintarVisualizer({
                 <span>FL {fl}</span>
                 <div className="flex items-center gap-1.5">
                   {memActive && (
-                    <span className="px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 text-[0.6rem]">
+                    <span className="px-1.5 py-0.2 rounded bg-[#FF8F00]/20 text-[#FFB04D] border border-[#FF8F00]/35 text-[0.6rem]">
                       MEM
                     </span>
                   )}

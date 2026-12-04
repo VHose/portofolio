@@ -43,7 +43,7 @@ export default function CredentialsSection() {
                     <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
                       {cert.issuer}
                     </span>
-                    <span className="font-mono text-xs text-fg-subtle">0{idx + 1}</span>
+                    <span className="font-mono text-xs font-semibold text-warm">0{idx + 1}</span>
                   </div>
 
                   <h3
@@ -141,7 +141,7 @@ export default function CredentialsSection() {
                 className="py-8 sm:py-10 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
               >
                 <div className="flex items-start gap-4 sm:gap-6">
-                  <span className="font-mono text-sm text-fg-subtle pt-1.5">0{idx + 1}</span>
+                  <span className="font-mono text-sm font-semibold text-warm pt-1.5">0{idx + 1}</span>
                   <div>
                     <h3
                       className="text-2xl sm:text-3xl font-bold text-fg"

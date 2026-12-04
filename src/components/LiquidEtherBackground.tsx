@@ -19,6 +19,7 @@ const FRAGMENT_SHADER = `
   uniform vec2 uResolution;
   uniform vec3 uColorA;
   uniform vec3 uColorB;
+  uniform vec3 uColorWarm;
 
   float wave(vec2 p, float t) {
     float v = 0.0;
@@ -40,7 +41,9 @@ const FRAGMENT_SHADER = `
     float n2 = wave(p * 1.45 - vec2(n1 * 0.6, -n1 * 0.5), uTime * 1.15);
 
     float intensity = smoothstep(-0.65, 0.95, n2 + mouseRipple * 0.9);
-    vec3 col = mix(uColorA, uColorB, intensity);
+    float warmWave = smoothstep(0.35, 1.05, sin(p.x * 1.6 - p.y * 1.4 + uTime * 0.38) * 0.5 + 0.5 + mouseRipple * 0.65);
+    vec3 baseBlue = mix(uColorA, uColorB, intensity);
+    vec3 col = mix(baseBlue, uColorWarm, warmWave * 0.18);
 
     float alpha = mix(0.12, 0.44, intensity) * 0.68;
     gl_FragColor = vec4(col, alpha);
@@ -79,6 +82,7 @@ export default function LiquidEtherBackground() {
       uResolution: { value: new THREE.Vector2(1, 1) },
       uColorA: { value: new THREE.Color("#ECF2FF") },
       uColorB: { value: new THREE.Color("#9ABBFF") },
+      uColorWarm: { value: new THREE.Color("#FF8F00") },
     };
 
     const geometry = new THREE.PlaneGeometry(2, 2);

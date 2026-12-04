@@ -246,7 +246,7 @@ export default function HeroSection() {
               className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4 pt-12 text-white">
-              <p className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-blue-200">
+              <p className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#FFB04D]">
                 BRICS 2026 Innovation Award
               </p>
               <p className="text-xs font-medium text-white/95 mt-0.5">
@@ -297,7 +297,7 @@ export default function HeroSection() {
 
         <div
           ref={endLineRef}
-          className="absolute bottom-0 left-0 right-0 h-[3px] bg-accent z-[20]"
+          className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-accent via-accent to-warm z-[20]"
         />
       </section>
     </>

@@ -103,7 +103,7 @@ function LazyHoverVideo({
         }`}
       >
         <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md text-white px-3.5 py-1.5 text-xs font-medium border border-white/15">
-          <Play className="w-3.5 h-3.5 fill-current text-white" />
+          <Play className="w-3.5 h-3.5 fill-warm text-warm group-hover/video:fill-white group-hover/video:text-white transition-colors" />
           <span>{isPlaying ? "Previewing" : "Hover / Click Demo"}</span>
         </span>
 
@@ -147,7 +147,7 @@ function YouTubeCardPreview({
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent transition-opacity duration-300 flex items-end justify-between p-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md text-white px-3.5 py-1.5 text-xs font-medium border border-white/15 group-hover/video:bg-accent group-hover/video:border-accent transition-colors">
-          <Play className="w-3.5 h-3.5 fill-current text-white" />
+          <Play className="w-3.5 h-3.5 fill-warm text-warm group-hover/video:fill-white group-hover/video:text-white transition-colors" />
           <span>{watchLabel}</span>
         </span>
 
@@ -199,7 +199,7 @@ export default function ProjectsSection() {
             {t.projects.subtitleBefore}
             <RoughAnnotate
               type="circle"
-              color="#0016EC"
+              color="#FF8F00"
               strokeWidth={1.5}
               padding={[3, 6, 3, 6]}
               watchKey={locale}
@@ -315,7 +315,7 @@ export default function ProjectsSection() {
                       </p>
 
                       {/* Clean Typographic Highlight Teaser (No Sparkles filler icons) */}
-                      <ul className="pt-1 space-y-1.5 border-l-2 border-theme-border pl-3.5">
+                      <ul className="pt-1 space-y-1.5 border-l-2 border-warm/75 pl-3.5">
                         {project.highlights[locale].slice(0, 2).map((hl, hIdx) => (
                           <li
                             key={hIdx}

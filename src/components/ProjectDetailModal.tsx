@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import type { ProjectItem } from "@/data/projects";
+import { extractYouTubeId, type ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { TechBadgePill } from "./TechBadgeIcon";
 import LiftPintarVisualizer from "./LiftPintarVisualizer";
@@ -17,6 +17,7 @@ export default function ProjectDetailModal({
   onClose: () => void;
 }) {
   const { locale, t } = useLanguage();
+  const youtubeId = project ? extractYouTubeId(project.youtubeUrl) : null;
 
   useEffect(() => {
     if (!project) return;
@@ -82,8 +83,21 @@ export default function ProjectDetailModal({
             </div>
 
             <div className="p-5 sm:p-8 space-y-8">
-              {/* Media Stage: Full Video Player or Expanded Interactive DFSA Simulator */}
-              {project.mediaType === "video" && project.videoSrc ? (
+              {/* Media Stage: YouTube Embed, Local Video Player, or Expanded Interactive DFSA Simulator */}
+              {youtubeId ? (
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-theme-border shadow-lg">
+                  <iframe
+                    key={youtubeId}
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0${
+                      project.previewStartSec ? `&start=${project.previewStartSec}` : ""
+                    }`}
+                    title={project.title[locale]}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              ) : project.mediaType === "video" && project.videoSrc ? (
                 <div className="space-y-2">
                   <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-theme-border shadow-lg">
                     <video

@@ -57,10 +57,21 @@ export interface ProjectItem {
   highlights: LocalizedStringArray;
   githubUrl: string | null;
   videoSrc: string | null;
+  youtubeUrl?: string | null;
   previewStartSec?: number;
   hasAudio?: boolean;
   mediaType: "video" | "interactive-dfsa";
   techStack: TechBadge[];
+}
+
+export function extractYouTubeId(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  const match = trimmed.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
 }
 
 export interface DfsaStateSegment {
@@ -330,6 +341,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/josephineandrea/switchen-mvp-paise.git",
     videoSrc: "/videos/projects/switchen-demo.mp4",
+    youtubeUrl: null,
     previewStartSec: 320,
     hasAudio: true,
     mediaType: "video",
@@ -383,6 +395,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: null,
     videoSrc: null,
+    youtubeUrl: null,
     mediaType: "interactive-dfsa",
     techStack: [
       { key: "excel", name: "Microsoft Excel", color: "#217346" },
@@ -430,6 +443,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/motoric-o/CompeteHub.git",
     videoSrc: "/videos/projects/competehub-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "laravel", name: "Laravel", color: "#FF2D20" },
@@ -479,6 +493,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/VHose/DetectFakeJobs.git",
     videoSrc: "/videos/projects/fake-job-detector-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "python", name: "Python", color: "#3776AB" },
@@ -529,6 +544,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/Krytop113/PWL-PemesananTiket.git",
     videoSrc: "/videos/projects/pemesanan-tiket-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "react", name: "React 19", color: "#61DAFB" },
@@ -580,6 +596,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/Krytop113/PWL-SistemInventarisLab.git",
     videoSrc: "/videos/projects/inventaris-lab-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "nodejs", name: "Node.js", color: "#339933" },
@@ -631,6 +648,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/VHose/Rupak.git",
     videoSrc: "/videos/projects/rupak-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "python", name: "Python", color: "#3776AB" },
@@ -680,6 +698,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/VHose/Tore-Web.git",
     videoSrc: "/videos/projects/tore-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "nextjs", name: "Next.js 16", color: "#111827" },
@@ -727,6 +746,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     githubUrl: "https://github.com/josephineandrea/fella-house.git",
     videoSrc: "/videos/projects/fella-house-demo.mp4",
+    youtubeUrl: null,
     mediaType: "video",
     techStack: [
       { key: "html5", name: "HTML5 ImageData", color: "#E34F26" },

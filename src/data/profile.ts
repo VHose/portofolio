@@ -288,20 +288,20 @@ export const STICKY_HIGHLIGHTS: StickyHighlightCard[] = [
       id: "Google Student Ambassador & Praktisi Tersertifikasi Cloud/PM",
     },
     organization: {
-      en: "Google · Coursera · AWS Academy",
-      id: "Google · Coursera · AWS Academy",
+      en: "Google · Certiport · Coursera · AWS Academy",
+      id: "Google · Certiport · Coursera · AWS Academy",
     },
     summary: {
-      en: "Selected from 12,000 students nationwide to champion Google AI adoption on campus, backed by verified Google and AWS credentials.",
-      id: "Terpilih dari 12.000 mahasiswa se-Indonesia untuk mendorong adopsi Google AI di lingkungan kampus, diperkuat sertifikasi resmi Google dan AWS.",
+      en: "Selected from 12,000 students nationwide to champion Google AI adoption on campus, backed by verified Google, Certiport, and AWS credentials.",
+      id: "Terpilih dari 12.000 mahasiswa se-Indonesia untuk mendorong adopsi Google AI di lingkungan kampus, diperkuat sertifikasi resmi Google, Certiport, dan AWS.",
     },
     bullets: {
       en: [
-        "Completed the 7-course Google Project Management Professional Certificate alongside Gemini Certified University Student.",
+        "Earned Certiport IC3 Digital Literacy GS6 Level 3 (highest mastery tier) alongside the 7-course Google Project Management Professional Certificate.",
         "Graduated from AWS Academy Cloud Architecting (60 hours) and AWS Academy Cloud Foundations (20 hours).",
       ],
       id: [
-        "Menyelesaikan 7 kursus Google Project Management Professional Certificate serta sertifikasi Gemini Certified University Student.",
+        "Meraih sertifikasi tingkat tertinggi Certiport IC3 Digital Literacy GS6 Level 3 dan 7 kursus Google Project Management Professional Certificate.",
         "Lulusan tersertifikasi AWS Academy Cloud Architecting (60 jam) dan AWS Academy Cloud Foundations (20 jam).",
       ],
     },
@@ -710,6 +710,21 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl: "https://coursera.org/verify/professional-cert/HLBYJHF0VSAU",
   },
   {
+    id: "ic3-gs6-level3",
+    title: "IC3 Digital Literacy Certification: GS6 Level 3",
+    issuer: "Certiport · Pearson VUE",
+    issuedMeta: {
+      en: "Jul 2026 · Highest Mastery Tier (Min. 700/1,000 Score) · Code: w942r-H9X4",
+      id: "Jul 2026 · Tingkat Kemahiran Tertinggi (Min. Skor 700/1.000) · Kode: w942r-H9X4",
+    },
+    category: {
+      en: "Certiport's highest mastery level (Global Standard 6) validating advanced technological competence for the workplace and higher education via computer-based exam (minimum 700/1,000 score), covering complex technical troubleshooting, data security, and digital collaboration.",
+      id: "Tingkat kemahiran tertinggi dari Certiport (Global Standard 6) yang menguji kompetensi teknologi tingkat lanjut untuk dunia kerja dan pendidikan tinggi melalui ujian berbasis komputer (minimal 700 dari 1.000 poin), mencakup pemecahan masalah teknis kompleks, keamanan data, serta kolaborasi digital.",
+    },
+    imageSrc: "/images/credentials/cert-ic3-gs6-level3.jpg",
+    verifyUrl: "https://verify.certiport.com",
+  },
+  {
     id: "gsa-cert",
     title: "Google Student Ambassador: Certificate of Graduation",
     issuer: "Google",
@@ -752,19 +767,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     imageSrc: "/images/credentials/cert-aws-foundations.jpg",
     verifyUrl: "https://www.credly.com/go/uXsKzTTB",
-  },
-  {
-    id: "gemini-student",
-    title: "Gemini Certified University Student",
-    issuer: "Google",
-    issuedMeta: {
-      en: "2025 · Official Google AI Credential",
-      id: "2025 · Sertifikasi Resmi Google AI",
-    },
-    category: {
-      en: "Generative AI Workflows & Applied Prompt Engineering",
-      id: "Alur Kerja Kecerdasan Buatan Generatif & Prompt Engineering",
-    },
   },
 ];
 

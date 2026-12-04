@@ -28,7 +28,7 @@ export default function CredentialsSection() {
               </h2>
             </div>
             <span className="font-mono text-xs text-fg-subtle uppercase tracking-widest">
-              GOOGLE · COURSERA · AWS ACADEMY
+              GOOGLE · CERTIPORT · COURSERA · AWS ACADEMY
             </span>
           </div>
 

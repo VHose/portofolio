@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { PROJECTS, type ProjectItem } from "@/data/projects";
+import { PROJECTS, extractYouTubeId, type ProjectItem } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 import { TechBadgePill } from "./TechBadgeIcon";
 import LiftPintarVisualizer from "./LiftPintarVisualizer";
@@ -43,7 +43,7 @@ function LazyHoverVideo({
           observer.disconnect();
         }
       },
-      { rootMargin: "320px" }
+      { rootMargin: "120px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -105,6 +105,50 @@ function LazyHoverVideo({
         <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md text-white px-3.5 py-1.5 text-xs font-medium border border-white/15">
           <Play className="w-3.5 h-3.5 fill-current text-white" />
           <span>{isPlaying ? "Previewing" : "Hover / Click Demo"}</span>
+        </span>
+
+        {hasAudio && (
+          <span className="hidden sm:inline-block font-mono text-[0.68rem] uppercase tracking-wider text-white/90 bg-black/65 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
+            {audioLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function YouTubeCardPreview({
+  youtubeId,
+  title,
+  hasAudio,
+  audioLabel,
+  watchLabel,
+  onOpenModal,
+}: {
+  youtubeId: string;
+  title: string;
+  hasAudio?: boolean;
+  audioLabel: string;
+  watchLabel: string;
+  onOpenModal: () => void;
+}) {
+  return (
+    <div
+      onClick={onOpenModal}
+      className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#0A0D14] border border-theme-border group/video cursor-pointer shadow-md"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+        alt={title}
+        loading="lazy"
+        className="w-full h-full object-cover transition-transform duration-700 group-hover/video:scale-[1.03]"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent transition-opacity duration-300 flex items-end justify-between p-4">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md text-white px-3.5 py-1.5 text-xs font-medium border border-white/15 group-hover/video:bg-accent group-hover/video:border-accent transition-colors">
+          <Play className="w-3.5 h-3.5 fill-current text-white" />
+          <span>{watchLabel}</span>
         </span>
 
         {hasAudio && (
@@ -209,18 +253,34 @@ export default function ProjectsSection() {
                       reverseOnDesktop ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    {project.mediaType === "video" && project.videoSrc ? (
-                      <LazyHoverVideo
-                        videoSrc={project.videoSrc}
-                        previewStartSec={project.previewStartSec}
-                        title={project.title[locale]}
-                        hasAudio={project.hasAudio}
-                        audioLabel={t.projects.cardActions.audioIncluded}
-                        onOpenModal={() => setSelectedProject(project)}
-                      />
-                    ) : (
-                      <LiftPintarVisualizer mode="compact" />
-                    )}
+                    {(() => {
+                      const youtubeId = extractYouTubeId(project.youtubeUrl);
+                      if (youtubeId) {
+                        return (
+                          <YouTubeCardPreview
+                            youtubeId={youtubeId}
+                            title={project.title[locale]}
+                            hasAudio={project.hasAudio}
+                            audioLabel={t.projects.cardActions.audioIncluded}
+                            watchLabel={t.projects.cardActions.watchDemo}
+                            onOpenModal={() => setSelectedProject(project)}
+                          />
+                        );
+                      }
+                      if (project.mediaType === "video" && project.videoSrc) {
+                        return (
+                          <LazyHoverVideo
+                            videoSrc={project.videoSrc}
+                            previewStartSec={project.previewStartSec}
+                            title={project.title[locale]}
+                            hasAudio={project.hasAudio}
+                            audioLabel={t.projects.cardActions.audioIncluded}
+                            onOpenModal={() => setSelectedProject(project)}
+                          />
+                        );
+                      }
+                      return <LiftPintarVisualizer mode="compact" />;
+                    })()}
                   </div>
 
                   {/* Content & Tech Stack Column (5 cols) */}
